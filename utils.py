@@ -295,6 +295,10 @@ _git_status_cache = {}
 GIT_STATUS_TTL = 60
 
 
+def clear_git_status_cache():
+    _git_status_cache.clear()
+
+
 def check_git_status(repo_path: str) -> dict:
     global _git_status_cache
 

@@ -2,7 +2,7 @@ import os
 import time
 from flask import Flask, render_template, jsonify, request
 from flask_socketio import SocketIO, emit
-from utils import get_stats, get_projects_data, get_systemd_logs, restart_systemd_service, git_pull_repo, get_systemd_status
+from utils import get_stats, get_projects_data, get_systemd_logs, restart_systemd_service, git_pull_repo, get_systemd_status, clear_git_status_cache
 from config import SYSTEMD_SERVICES, MONITORED_FILES
 
 app = Flask(__name__)
@@ -99,6 +99,7 @@ def api_stats():
 
 @app.route('/api/projects')
 def api_projects():
+    clear_git_status_cache()
     return jsonify(latest_projects)
 
 if __name__ == '__main__':
