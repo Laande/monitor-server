@@ -8,6 +8,8 @@ from config import SYSTEMD_SERVICES, MONITORED_FILES
 app = Flask(__name__)
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
 
+UPDATE_INTERVAL = 2.5
+
 latest_stats = get_stats()
 latest_projects = get_projects_data(SYSTEMD_SERVICES, MONITORED_FILES, force_content=True)
 
@@ -19,10 +21,12 @@ def update_latest_data():
 
 def background_loop():
     while True:
+        started_at = time.monotonic()
         update_latest_data()
         socketio.emit('stats_update', latest_stats, namespace='/')
         socketio.emit('projects_update', latest_projects, namespace='/')
-        time.sleep(2.5)
+        elapsed = time.monotonic() - started_at
+        time.sleep(max(0, UPDATE_INTERVAL - elapsed))
 
 @app.route('/')
 def index():

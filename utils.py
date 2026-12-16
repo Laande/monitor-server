@@ -291,7 +291,24 @@ def get_projects_data(systemd_services: list, monitored_files: list, force_conte
     }
 
 
+_git_status_cache = {}
+GIT_STATUS_TTL = 60
+
+
 def check_git_status(repo_path: str) -> dict:
+    global _git_status_cache
+
+    cached = _git_status_cache.get(repo_path)
+    if cached and time.monotonic() - cached['time'] < GIT_STATUS_TTL:
+        return cached['result']
+
+    checked_at = time.monotonic()
+    result = _check_git_status_uncached(repo_path)
+    _git_status_cache[repo_path] = {'time': checked_at, 'result': result}
+    return result
+
+
+def _check_git_status_uncached(repo_path: str) -> dict:
     try:
         if not os.path.exists(repo_path):
             return {
@@ -350,6 +367,7 @@ def check_git_status(repo_path: str) -> dict:
 
 
 def git_pull_repo(repo_path: str) -> dict:
+    global _git_status_cache
     try:
         if not os.path.exists(repo_path):
             return {
@@ -366,6 +384,7 @@ def git_pull_repo(repo_path: str) -> dict:
         )
         
         if result.returncode == 0:
+            _git_status_cache.pop(repo_path, None)
             return {
                 'success': True,
                 'message': 'Git pull successful',

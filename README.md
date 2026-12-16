@@ -7,7 +7,7 @@ A real-time system monitoring dashboard built with Flask and Socket.IO. Monitor 
 - **Real-time System Metrics**: CPU, RAM, disk, and network monitoring with live updates
 - **Systemd Service Monitoring**: Track status, uptime, memory usage, and logs of systemd services
 - **File Monitoring**: Monitor custom files with automatic content updates when files change
-- **WebSocket Updates**: Real-time data updates every 5 seconds
+- **WebSocket Updates**: Real-time data updates every 2.5 seconds
 - **Caching**: Client-side caching for seamless navigation between pages
 
 ## Installation
