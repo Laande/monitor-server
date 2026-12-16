@@ -1,9 +1,15 @@
-importScripts('/static/js/socket.io.min.js');
-
 let socket = null;
 let lastStats = null;
 let lastProjects = null;
 const clients = [];
+let socketIoAvailable = true;
+
+try {
+    importScripts('/static/js/socket.io.min.js');
+} catch (error) {
+    socketIoAvailable = false;
+    console.error('Socket worker could not load socket.io:', error);
+}
 
 function broadcast(message) {
     clients.forEach(port => {
@@ -16,14 +22,15 @@ function broadcast(message) {
 }
 
 function createSocket() {
-    if (socket) {
+    if (socket || !socketIoAvailable) {
         return;
     }
 
     try {
         socket = io();
     } catch (error) {
-        broadcast({ type: 'error', error: `Socket worker init failed: ${error.message}` });
+        socketIoAvailable = false;
+        broadcast({ type: 'worker_error', error: `Socket worker init failed: ${error.message}` });
         return;
     }
 
@@ -72,4 +79,9 @@ onconnect = function(event) {
 
     port.start();
     createSocket();
+    if (socketIoAvailable && socket) {
+        port.postMessage({ type: 'worker_ready' });
+    } else {
+        port.postMessage({ type: 'worker_error', error: 'socket.io client could not be loaded in the worker' });
+    }
 };
