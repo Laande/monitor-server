@@ -28,11 +28,11 @@ async function saveSettings() {
     const intervalMinutes = Number(intervalInput.value);
 
     if (!/^https?:\/\/.+/i.test(serverUrl)) {
-        showStatus('Invalid URL (must start with http:// or https://)');
+        showStatus('Invalid URL');
         return;
     }
     if (!Number.isFinite(intervalMinutes) || intervalMinutes < 1 || intervalMinutes > 1440) {
-        showStatus('Interval must be between 1 and 1440 minutes');
+        showStatus('Interval: 1 to 1440');
         return;
     }
 
@@ -45,10 +45,5 @@ async function saveSettings() {
 }
 
 document.getElementById('save').addEventListener('click', saveSettings);
-
-chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local') return;
-    if (changes.serverUrl || changes.intervalMinutes) loadSettings();
-});
 
 loadSettings();

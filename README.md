@@ -60,7 +60,7 @@ The `extension/` folder contains a Chrome extension that shows Windows notificat
 
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Click **Load unpacked** and select the `extension/` folder.
-3. Open the extension options and set the dashboard URL (for example `http://192.168.1.100:5500`) and the check interval (minimum 1 minute).
+3. Click the extension icon to open the settings popup, then set the dashboard URL (for example `http://192.168.1.100:5500`) and the check interval (minimum 1 minute).
 
 Chrome must stay open. A notification is sent once when a service enters the `failed` state. Clicking a notification opens the projects page.
 

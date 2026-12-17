@@ -111,6 +111,3 @@ chrome.notifications.onClicked.addListener(async (notificationId) => {
     if (serverUrl) chrome.tabs.create({ url: `${serverUrl}/projects` });
 });
 
-chrome.action.onClicked.addListener(() => {
-    chrome.runtime.openOptionsPage();
-});

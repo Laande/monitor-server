@@ -8,12 +8,9 @@
   "background": {
     "service_worker": "background.js"
   },
-  "options_ui": {
-    "page": "options.html",
-    "open_in_tab": true
-  },
   "action": {
-    "default_title": "Monitor Server Alerts"
+    "default_title": "Monitor Server Alerts",
+    "default_popup": "popup.html"
   },
   "icons": {
     "128": "icon.png"

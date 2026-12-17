@@ -2,34 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Monitor Server Alerts - Options</title>
+    <title>Monitor Server Alerts</title>
     <style>
         body {
             font-family: system-ui, sans-serif;
-            margin: 24px;
-            max-width: 420px;
+            margin: 12px;
+            width: 260px;
+        }
+        h1 {
+            font-size: 15px;
+            margin: 0 0 8px;
         }
         label {
             display: block;
-            margin-top: 16px;
+            margin-top: 10px;
+            font-size: 13px;
             font-weight: 600;
         }
         input {
             box-sizing: border-box;
-            margin-top: 6px;
-            padding: 8px;
+            margin-top: 4px;
+            padding: 6px;
             width: 100%;
         }
         button {
-            margin-top: 20px;
-            padding: 8px 16px;
+            margin-top: 12px;
+            padding: 6px 12px;
         }
         #status {
-            margin-left: 12px;
-        }
-        p.hint {
-            color: #555;
-            font-size: 13px;
+            font-size: 12px;
+            margin-left: 8px;
         }
     </style>
 </head>
@@ -41,11 +43,11 @@
 
     <label for="interval">Check every (minutes)</label>
     <input id="interval" type="number" min="1" max="1440" step="1" value="1">
-    <p class="hint">Minimum 1 minute. The dashboard only sends back its cached data, so polling uses very little network and CPU.</p>
+    <p style="color:#555;font-size:12px;margin:6px 0 0;">Minimum 1 minute.</p>
 
     <button id="save" type="button">Save</button>
     <span id="status"></span>
 
-    <script src="options.js"></script>
+    <script src="popup.js"></script>
 </body>
 </html>
