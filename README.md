@@ -54,6 +54,16 @@ python app.py
 Access the dashboard at `http://localhost:5500`
 
 
+## Browser extension (notifications)
+
+The `extension/` folder contains a Chrome extension that shows Windows notifications when a service fails. It polls `http://<server>:5500` (default every 1 minute) and works without HTTPS and without an open dashboard tab.
+
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the `extension/` folder.
+3. Open the extension options and set the dashboard URL (for example `http://192.168.1.100:5500`) and the check interval (minimum 1 minute).
+
+Chrome must stay open. A notification is sent once when a service enters the `failed` state. Clicking a notification opens the projects page.
+
 ## Preview
 
 ![Preview](preview.gif)
