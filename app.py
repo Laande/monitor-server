@@ -2,7 +2,7 @@ import os
 import time
 from flask import Flask, render_template, jsonify, request
 from flask_socketio import SocketIO, emit
-from utils import get_stats, get_projects_data, get_systemd_logs, restart_systemd_service, git_pull_repo, get_systemd_status, clear_git_status_cache
+from utils import get_stats, get_projects_data, attach_cached_contents, get_systemd_logs, restart_systemd_service, git_pull_repo, get_systemd_status, clear_git_status_cache
 from config import SYSTEMD_SERVICES, MONITORED_FILES
 
 app = Flask(__name__)
@@ -16,7 +16,7 @@ latest_projects = get_projects_data(SYSTEMD_SERVICES, MONITORED_FILES, force_con
 def update_latest_data():
     global latest_stats, latest_projects
     latest_stats = get_stats()
-    latest_projects = get_projects_data(SYSTEMD_SERVICES, MONITORED_FILES, force_content=True)
+    latest_projects = get_projects_data(SYSTEMD_SERVICES, MONITORED_FILES)
 
 
 def background_loop():
@@ -86,12 +86,12 @@ def git_pull_service(service_name):
 @socketio.on('connect')
 def handle_connect():
     emit('stats_update', latest_stats)
-    emit('projects_update', latest_projects)
+    emit('projects_update', attach_cached_contents(latest_projects))
 
 @socketio.on('request_update')
 def handle_request_update():
     emit('stats_update', latest_stats)
-    emit('projects_update', latest_projects)
+    emit('projects_update', attach_cached_contents(latest_projects))
 
 @app.route('/api/stats')
 def api_stats():
@@ -100,7 +100,7 @@ def api_stats():
 @app.route('/api/projects')
 def api_projects():
     clear_git_status_cache()
-    return jsonify(latest_projects)
+    return jsonify(attach_cached_contents(latest_projects))
 
 if __name__ == '__main__':
     socketio.start_background_task(background_loop)

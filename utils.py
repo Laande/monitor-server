@@ -268,6 +268,7 @@ def get_file_info(file_config: dict, previous_modified: float = None) -> dict:
 
 
 _file_cache = {}
+_file_content_cache = {}
 
 def get_projects_data(systemd_services: list, monitored_files: list, force_content: bool = False) -> dict:
     global _file_cache
@@ -282,11 +283,31 @@ def get_projects_data(systemd_services: list, monitored_files: list, force_conte
         
         if file_info.get('exists'):
             _file_cache[path] = file_info['modified']
+            if file_info.get('content') is not None:
+                _file_content_cache[path] = file_info['content']
+        else:
+            _file_cache.pop(path, None)
+            _file_content_cache.pop(path, None)
         
         files.append(file_info)
 
     return {
         'services': services,
+        'files': files
+    }
+
+
+def attach_cached_contents(projects: dict) -> dict:
+    """Return projects with cached content for unchanged files."""
+    files = []
+    for file_info in projects.get('files', []):
+        if file_info.get('exists') and file_info.get('content') is None:
+            file_info = dict(file_info)
+            file_info['content'] = _file_content_cache.get(file_info.get('path'))
+        files.append(file_info)
+
+    return {
+        'services': projects.get('services', []),
         'files': files
     }
 

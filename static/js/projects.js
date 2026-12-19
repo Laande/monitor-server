@@ -358,7 +358,13 @@ function updateProjects(data) {
     const filesChanged = renderFiles(data.files);
     
     if (servicesChanged || filesChanged || !projectsCacheStored) {
-        CacheManager.set('projects_data', data, CACHE_EXPIRATION_MS);
+        const filesWithContent = (data.files || []).map((file, index) => ({
+            ...file,
+            content: file.content !== null && file.content !== undefined
+                ? file.content
+                : (filesCache[index] ?? null)
+        }));
+        CacheManager.set('projects_data', { ...data, files: filesWithContent }, CACHE_EXPIRATION_MS);
         projectsCacheStored = true;
     }
     
