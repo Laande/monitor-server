@@ -1,4 +1,6 @@
-import os
+from gevent import monkey
+monkey.patch_all()
+
 import time
 from flask import Flask, render_template, jsonify, request
 from flask_socketio import SocketIO, emit
@@ -6,7 +8,7 @@ from utils import get_stats, get_projects_data, attach_cached_contents, get_syst
 from config import SYSTEMD_SERVICES, MONITORED_FILES
 
 app = Flask(__name__)
-socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode='gevent')
 
 UPDATE_INTERVAL = 2.5
 
@@ -104,7 +106,4 @@ def api_projects():
 
 if __name__ == '__main__':
     socketio.start_background_task(background_loop)
-    if "--debug" in os.sys.argv:
-        socketio.run(app, host='0.0.0.0', port=5500, debug=True)
-    else:
-        socketio.run(app, host='0.0.0.0', port=5500, allow_unsafe_werkzeug=True)
+    socketio.run(app, host='0.0.0.0', port=5500)
