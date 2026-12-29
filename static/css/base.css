@@ -12,9 +12,9 @@ body {
     font-family: var(--font-sans);
     background: var(--color-bg-dark);
     min-height: 100vh;
-    padding: 28px;
+    padding: 20px;
     color: var(--color-text-primary);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
 }
@@ -100,7 +100,7 @@ nav a.active {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(clamp(310px, 21vw, 352px), 1fr));
     gap: var(--spacing-md);
 }
 

@@ -10,13 +10,16 @@
     --color-text-secondary: #8b96a5;
     --color-text-muted: #6b7685;
 
-    --color-bg-dark: #0e1116;
-    --color-bg-card: #151a21;
-    --color-bg-darker: #1b212a;
-    --color-bg-inset: #0b0f14;
+    --color-bg-dark: #0b0e13;
+    --color-bg-card: #141a22;
+    --color-bg-darker: #1c242f;
+    --color-bg-hover: #222b38;
+    --color-bg-inset: #080b0f;
 
-    --color-border: #262e39;
-    --color-border-strong: #364150;
+    --color-border: #2c3644;
+    --color-border-strong: #414d60;
+    --color-scrollbar: #445062;
+    --color-scrollbar-hover: #5b6a80;
 
     --color-primary-soft: rgba(76, 148, 240, 0.14);
     --color-success-soft: rgba(63, 185, 80, 0.12);
