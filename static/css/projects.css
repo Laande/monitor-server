@@ -517,3 +517,87 @@
 .modal-body::-webkit-scrollbar-track {
     background: transparent;
 }
+
+@media (max-width: 768px) {
+    .projects-container {
+        gap: var(--spacing-md);
+    }
+
+    .project-section {
+        padding: 14px;
+    }
+
+    .section-title {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    .service-card,
+    .file-card {
+        padding: 12px 14px;
+    }
+
+    .service-header {
+        margin-bottom: 8px;
+    }
+
+    .service-name,
+    .file-name {
+        font-size: 1.05rem;
+    }
+
+    .info-row {
+        padding: 7px 0;
+    }
+
+    .service-actions {
+        padding-top: 12px;
+    }
+
+    .service-actions button,
+    .toggle-logs-btn {
+        padding: 12px;
+    }
+
+    .file-content {
+        max-height: 300px;
+        padding: 10px;
+    }
+
+    .file-content pre {
+        font-size: 0.9rem;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+    }
+
+    .modal-header {
+        padding: 12px 14px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .modal-close {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+
+    .modal-body {
+        padding: 12px 14px;
+    }
+
+    .modal-body pre {
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+}

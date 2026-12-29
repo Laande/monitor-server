@@ -69,8 +69,8 @@
 
 .network-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
     margin-top: 10px;
     margin-bottom: var(--spacing-md);
 }
@@ -78,10 +78,6 @@
 .network-item {
     text-align: center;
     min-width: 0;
-}
-
-.network-value {
-    white-space: nowrap;
 }
 
 .network-label {
@@ -92,11 +88,14 @@
 
 .network-value {
     font-family: var(--font-mono);
-    font-size: 1.9rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
     font-weight: 600;
     color: var(--color-text-primary);
     font-variant-numeric: tabular-nums;
     text-shadow: none;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .system-info {
