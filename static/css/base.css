@@ -4,132 +4,158 @@
     box-sizing: border-box;
 }
 
+html {
+    color-scheme: dark;
+}
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-sans);
     background: var(--color-bg-dark);
     min-height: 100vh;
-    padding: var(--spacing-md);
+    padding: 28px;
     color: var(--color-text-primary);
+    font-size: 18px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
 }
 
 .container {
-    max-width: 1400px;
+    max-width: 1800px;
     margin: 0 auto;
 }
 
 .empty-state {
     text-align: center;
     color: var(--color-text-secondary);
-    padding: 40px;
-    font-size: var(--font-md);
+    padding: 40px 24px;
+    font-size: var(--font-sm);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    width: 100%;
 }
 
 header {
     background: var(--color-bg-card);
-    padding: var(--spacing-xl);
+    padding: 20px 26px;
     border-radius: var(--radius-lg);
-    margin-bottom: var(--spacing-md);
-    box-shadow: var(--shadow-card);
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--color-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid var(--color-border);
+    gap: var(--spacing-md);
 }
 
 header h1 {
-    color: white;
-    font-size: var(--font-4xl);
-    text-shadow: var(--shadow-glow);
+    color: var(--color-text-primary);
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-shadow: none;
 }
 
 .last-update {
     color: var(--color-text-secondary);
-    font-size: var(--font-xs);
+    font-size: 1rem;
+    white-space: nowrap;
 }
 
 .last-update span {
-    color: var(--color-primary);
+    color: var(--color-text-primary);
+    font-weight: 500;
 }
 
 nav {
-    background: var(--color-bg-card);
-    padding: var(--spacing-lg) var(--spacing-xl);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--spacing-xl);
-    box-shadow: var(--shadow-card);
-    border: 1px solid var(--color-border);
+    background: transparent;
+    padding: 0;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--color-border);
 }
 
 nav a {
     color: var(--color-text-secondary);
     text-decoration: none;
-    padding: var(--spacing-xs) var(--spacing-md);
-    margin-right: var(--spacing-xs);
-    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    margin-right: 0;
+    margin-bottom: -1px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
     transition: var(--transition-fast);
-    font-weight: 600;
+    font-weight: 500;
+    font-size: 1.1rem;
 }
 
 nav a:hover {
-    background: rgba(84, 128, 212, 0.15);
-    color: var(--color-primary);
+    color: var(--color-text-primary);
+    background: transparent;
 }
 
 nav a.active {
-    background: var(--gradient-primary);
-    color: white;
+    color: var(--color-primary);
+    background: transparent;
+    border-bottom-color: var(--color-primary);
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--spacing-md);
 }
 
 .card {
     background: var(--color-bg-card);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
     overflow: hidden;
     transition: var(--transition-fast);
     border: 1px solid var(--color-border);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-hover);
+    transform: none;
+    border-color: var(--color-border-strong);
+    box-shadow: none;
 }
 
 .card-header {
-    background: var(--gradient-primary);
-    padding: var(--spacing-md);
-    color: white;
+    background: transparent;
+    padding: 14px 22px;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .card-header h2 {
-    font-size: var(--font-xl);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-text-secondary);
 }
 
 .card-body {
-    padding: var(--spacing-lg);
+    padding: 22px;
 }
 
 @media (max-width: 768px) {
+    body {
+        padding: var(--spacing-sm);
+    }
+
     header {
         flex-direction: column;
         text-align: center;
+        gap: 6px;
     }
-    
+
     header h1 {
-        font-size: var(--font-2xl);
-        margin-bottom: var(--spacing-xs);
+        font-size: 1.5rem;
     }
-    
+
     .grid {
         grid-template-columns: 1fr;
     }
-    
+
     .services-grid {
         grid-template-columns: 1fr;
     }

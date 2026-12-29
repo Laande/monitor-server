@@ -52,7 +52,7 @@ function updateDisks(disks) {
         SmoothRender.render(disksGrid, disks.map(disk => `
             <div class="card" data-key="disk:${escapeHtml(disk.mountpoint)}">
                 <div class="card-header">
-                    <h2>💾 ${escapeHtml(disk.mountpoint)}</h2>
+                    <h2>Disk ${escapeHtml(disk.mountpoint)}</h2>
                 </div>
                 <div class="card-body">
                     <div class="metric-main">
@@ -130,7 +130,7 @@ function generateDiskPlaceholders(count) {
         SmoothRender.render(disksGrid, Array.from({ length: count }, (_, i) => `
             <div class="card" data-key="disk-placeholder-${i}">
                 <div class="card-header">
-                    <h2>💾 --</h2>
+                    <h2>Disk --</h2>
                 </div>
                 <div class="card-body">
                     <div class="metric-main">

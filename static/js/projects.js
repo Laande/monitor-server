@@ -104,7 +104,7 @@ async function showServiceLogs(serviceName) {
     modalTitle.textContent = `Logs - ${serviceName}`;
 
     const pre = ensureLogHost();
-    pre.textContent = '⏳ Loading...';
+    pre.textContent = 'Loading...';
     SmoothRender.invalidate(pre);
     modal.style.display = 'flex';
 
@@ -158,7 +158,7 @@ async function restartService(serviceName, event) {
     }
     
     const btnKey = `restart:${serviceName}`;
-    setButtonState(btnKey, '⏳ Restarting...', '');
+    setButtonState(btnKey, 'Restarting...', '');
     
     try {
         const response = await fetch(`/api/service/${serviceName}/restart`, {
@@ -172,13 +172,13 @@ async function restartService(serviceName, event) {
         const result = await response.json();
         
         if (result.success) {
-            setButtonState(btnKey, '✅ Restarted', '#10b981');
+            setButtonState(btnKey, 'Restarted', '#10b981');
         } else {
-            setButtonState(btnKey, '❌ Error', '#ef4444');
+            setButtonState(btnKey, 'Error', '#ef4444');
             alert(`Error restarting service: ${result.message}`);
         }
     } catch (error) {
-        setButtonState(btnKey, '❌ Error', '#ef4444');
+        setButtonState(btnKey, 'Error', '#ef4444');
         alert(`Error: ${error.message}`);
     }
     
@@ -199,11 +199,11 @@ function renderServices(services) {
         
         if (gitStatus && gitStatus.has_repo) {
             if (gitStatus.error) {
-                gitButtonHtml = `<button class="git-btn git-error" data-btn-key="git:${escapeAttr(service.name)}" disabled>⚠️ Git Error</button>`;
+                gitButtonHtml = `<button class="git-btn git-error" data-btn-key="git:${escapeAttr(service.name)}" disabled>Git error</button>`;
             } else if (gitStatus.has_updates) {
-                gitButtonHtml = `<button class="git-btn git-updates" data-btn-key="git:${escapeAttr(service.name)}" onclick="gitPullService('${escapeAttr(service.name)}', event)">⬇️ Pull Updates</button>`;
+                gitButtonHtml = `<button class="git-btn git-updates" data-btn-key="git:${escapeAttr(service.name)}" onclick="gitPullService('${escapeAttr(service.name)}', event)">Pull updates</button>`;
             } else if (gitStatus.up_to_date) {
-                gitButtonHtml = `<button class="git-btn git-uptodate" data-btn-key="git:${escapeAttr(service.name)}" disabled>✅ Up to date</button>`;
+                gitButtonHtml = `<button class="git-btn git-uptodate" data-btn-key="git:${escapeAttr(service.name)}" disabled>Up to date</button>`;
             }
         }
         
@@ -211,7 +211,6 @@ function renderServices(services) {
         <div class="service-card ${service.active ? 'active' : 'inactive'}" data-key="service:${escapeAttr(service.name)}">
             <div class="service-header">
                 <div class="service-status">
-                    <span class="status-dot ${service.active ? 'active' : 'inactive'}"></span>
                     <span class="service-name">${escapeHtml(service.name)}</span>
                 </div>
                 <span class="service-state">${escapeHtml(service.status)}</span>
@@ -249,11 +248,11 @@ function renderServices(services) {
                 </div>
                 <div class="service-actions">
                     <button class="toggle-logs-btn full-width" onclick="showServiceLogs('${escapeAttr(service.name)}')">
-                        📋 Logs
+                        Logs
                     </button>
                     <div class="action-row">
                         <button class="restart-btn" data-btn-key="restart:${escapeAttr(service.name)}" onclick="restartService('${escapeAttr(service.name)}', event)">
-                            🔄 Restart
+                            Restart
                         </button>
                         ${gitButtonHtml}
                     </div>
@@ -320,7 +319,6 @@ function renderFiles(files) {
              ${file.exists ? `onclick="toggleFileContent(${index}, event)" style="cursor: pointer;"` : ''}>
             <div class="file-header">
                 <div class="file-title">
-                    <span class="file-icon">${file.exists ? '📄' : '❌'}</span>
                     <span class="file-name">${escapeHtml(file.name)}</span>
                 </div>
                 ${file.exists ? `<span class="file-size">${formatBytes(file.size)}</span>` : ''}
@@ -392,7 +390,7 @@ async function gitPullService(serviceName, event) {
     }
     
     const btnKey = `git:${serviceName}`;
-    setButtonState(btnKey, '⏳ Pulling...', '');
+    setButtonState(btnKey, 'Pulling...', '');
     
     try {
         const response = await fetch(`/api/service/${serviceName}/git-pull`, {
@@ -406,13 +404,13 @@ async function gitPullService(serviceName, event) {
         const result = await response.json();
         
         if (result.success) {
-            setButtonState(btnKey, '✅ Pulled', '#10b981');
+            setButtonState(btnKey, 'Pulled', '#10b981');
         } else {
-            setButtonState(btnKey, '❌ Error', '#ef4444');
+            setButtonState(btnKey, 'Error', '#ef4444');
             alert(`Error pulling changes: ${result.message}`);
         }
     } catch (error) {
-        setButtonState(btnKey, '❌ Error', '#ef4444');
+        setButtonState(btnKey, 'Error', '#ef4444');
         alert(`Error: ${error.message}`);
     }
     
